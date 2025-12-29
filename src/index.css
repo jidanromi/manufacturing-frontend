@@ -1,0 +1,98 @@
+body {
+  background: #0a0f1f;
+  color: #e2e8f0;
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  /* 🔹 hilangkan margin default browser */
+  padding: 5px;
+  /* 🔹 lebih dekat ke atas */
+}
+
+h1 {
+  text-align: center;
+  margin-top: 5px;
+  /* 🔹 lebih rapat */
+  margin-bottom: 10px;
+  color: #38bdf8;
+  text-shadow: 0 0 10px #0891b2;
+}
+
+.machine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.machine-card {
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 0 18px rgba(0, 255, 255, 0.15);
+  transition: 0.3s;
+}
+
+.machine-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 24px rgba(0, 255, 255, 0.4);
+}
+
+/* STATUS COLORS */
+.machine-card.running {
+  border-left: 6px solid #22c55e;
+}
+
+.machine-card.stop {
+  border-left: 6px solid #ef4444;
+  animation: blink 0.7s infinite alternate;
+}
+
+.machine-card.maintenance {
+  border-left: 6px solid #eab308;
+}
+
+@keyframes blink {
+  from {
+    filter: brightness(1);
+  }
+
+  to {
+    filter: brightness(2);
+  }
+}
+
+.status-badge {
+  font-weight: bold;
+  font-size: 18px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.status-running {
+  background: #16a34a;
+}
+
+.status-stop {
+  background: #dc2626;
+}
+
+.status-maintenance {
+  background: #ca8a04;
+}
+
+.alert-bar {
+  background: #ef4444;
+  color: white;
+  padding: 10px;
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: bold;
+  animation: blink 0.6s infinite alternate;
+}
+
+.oee-display {
+  font-size: 72px;
+  font-weight: bold;
+  color: #22c55e;
+  text-shadow: 0 0 25px rgba(34, 197, 94, 0.6);
+  margin-top: 10px;
+}
